@@ -14,11 +14,18 @@ import { Button } from '@/components/ui/button';
 export default function Dashboard() {
   const muscleLoads = {
     'Pectoral': 85,
-    'Deltoids': 40,
-    'Quadriceps': 15,
-    'Triceps': 65,
-    'Biceps': 20,
-    'Lower Back': 10
+    'Deltoids': 42,
+    'Quadriceps': 12,
+    'Triceps': 68,
+    'Biceps': 25,
+    'Lower Back': 15,
+    'Traps': 30,
+    'Abdominals': 45,
+    'Lats': 20,
+    'Glutes': 10,
+    'Hamstrings': 5,
+    'Calves': 8,
+    'Forearms': 35
   };
 
   return (
@@ -91,12 +98,12 @@ export default function Dashboard() {
 
         <div className="grid gap-6 md:grid-cols-12 mb-10">
           {/* Muscle Heatmap */}
-          <Card className="md:col-span-4 bg-card border-border flex flex-col">
+          <Card className="md:col-span-5 bg-card border-border flex flex-col">
             <CardHeader>
               <CardTitle className="text-xl font-headline">Symmetry Heatmap</CardTitle>
               <CardDescription>Cumulative muscle impact for the last 7 days.</CardDescription>
             </CardHeader>
-            <CardContent className="flex-1 flex items-center justify-center">
+            <CardContent className="flex-1 overflow-hidden">
               <MuscleHeatmap muscleLoads={muscleLoads} />
             </CardContent>
             <div className="p-4 border-t border-border flex justify-between items-center bg-muted/20">
@@ -105,8 +112,8 @@ export default function Dashboard() {
             </div>
           </Card>
 
-          {/* Progress Charts */}
-          <div className="md:col-span-8 flex flex-col gap-6">
+          {/* Progress Charts & Activities */}
+          <div className="md:col-span-7 flex flex-col gap-6">
             <DashboardCharts />
             
             <Card className="bg-card border-border overflow-hidden">
